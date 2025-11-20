@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完成版】講演会ポスター</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* 基本フォント設定：可読性重視のゴシック体 */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            /* 印刷時に背景色を反映させるための設定 */
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        /* 信頼感を演出する明朝体クラス */
+        .font-serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+        /* 文字の視認性を高める影 */
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        /* 背景の集中線効果（インパクト用） */
+        .burst-bg {
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(255, 255, 255, 0.1) 0deg 10deg,
+                transparent 10deg 20deg
+            );
+        }
+        /* ドットパターン（情報戦・ネットワークのイメージ） */
+        .dot-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* 印刷用レイアウト調整 */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+        @media print {
+            body { padding: 0; }
+            .shadow-2xl { box-shadow: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex justify-center items-center p-4 print:p-0 print:bg-white">
+
+    <!-- ポスター領域 (A4比率想定) -->
+    <div class="bg-white w-full max-w-[800px] aspect-[1/1.414] shadow-2xl overflow-hidden relative flex flex-col print:w-full print:max-w-none print:aspect-auto print:h-screen">
+        
+        <!-- 1. ヘッダー・タイトルエリア -->
+        <div class="bg-slate-900 text-white p-8 pt-10 relative overflow-hidden shrink-0">
+            <!-- 背景装飾 -->
+            <div class="absolute inset-0 burst-bg opacity-20 pointer-events-none"></div>
+            <!-- ドットパターン追加 -->
+            <div class="absolute top-0 right-0 w-1/2 h-full dot-pattern opacity-30 pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-red-700 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+            
+            <!-- ▼▼ 右上のデザイン強化 ▼▼ -->
+            <div class="absolute top-8 right-8 md:top-10 md:right-10 text-right z-20">
+                <!-- 「時局講演会」をここに移動して情報の塊を作る -->
+                <div class="inline-block border border-slate-500 bg-slate-800/50 px-3 py-1 mb-2 backdrop-blur-sm">
+                    <span class="text-xs md:text-sm tracking-[0.2em] text-slate-300">時局講演会のご案内</span>
+                </div>
+                
+                <!-- 日付を大きく、デザイン的に配置 -->
+                <div class="flex flex-col items-end">
+                    <div class="text-xs text-red-400 font-bold tracking-widest mb-[-5px]">DATE</div>
+                    <div class="text-4xl md:text-6xl font-black leading-none text-white font-sans tracking-tighter flex items-baseline shadow-black drop-shadow-lg">
+                        11.30
+                        <!-- 修正点：Sun → 日 -->
+                        <span class="text-lg md:text-2xl font-bold text-red-600 ml-2">日</span>
+                    </div>
+                    <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-slate-500 to-transparent my-2"></div>
+                    <p class="text-xs text-slate-400 tracking-wider">開催決定</p>
+                </div>
+            </div>
+            <!-- ▲▲ 修正点ここまで ▲▲ -->
+
+            <!-- タイトルエリア -->
+            <div class="relative z-10 mt-4 md:mt-0">
+                <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6 drop-shadow-xl">
+                    現代の<br>
+                    <span class="text-red-600 inline-block relative">
+                        スパイ工作
+                        <!-- 下線装飾 -->
+                        <span class="absolute bottom-1 left-0 w-full h-1 bg-red-600/50"></span>
+                    </span>の<br>
+                    実態と脅威
+                </h1>
+                
+                <p class="text-slate-300 text-lg font-serif italic leading-relaxed border-l-4 border-red-600 pl-4">
+                    見えない侵略から、平和を守るために。<br>
+                    今、私たちが知るべき真実。
+                </p>
+            </div>
+        </div>
+
+        <!-- 2. メインビジュアル & 講師紹介エリア -->
+        <div class="flex flex-col md:flex-row border-b border-slate-200 relative z-10 flex-grow">
+            <!-- 写真エリア -->
+            <div class="md:w-1/2 bg-slate-200 relative flex items-center justify-center overflow-hidden group min-h-[250px]">
+                
+                <!-- ▼ 画像の設定（重要） ▼ -->
+                <!-- 
+                     お手元の写真ファイル名を「lecturer.jpg」に変更し、
+                     このHTMLファイルと同じフォルダに置いてください。
+                -->
+                <!-- 修正点：grayscale（白黒）と opacity（透明度）を削除し、最初からカラーで表示 -->
+                <img src="https://www.ifvoc.org/wp-content/uploads/2023/08/2023-voc55-2.jpg" 
+                     onerror="this.src='https://placehold.jp/3d4070/ffffff/400x400.png?text=Photo%0A(lecturer.jpg)'; this.style.opacity='1';" 
+                     alt="講師写真：写真ファイルをlecturer.jpgという名前で同じ場所に保存してください" 
+                     class="absolute inset-0 w-full h-full object-cover transition duration-500">
+                
+                <div class="absolute bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent w-full p-4">
+                    <span class="text-white text-xs border border-white px-2 py-1 tracking-widest">講師</span>
+                </div>
+            </div>
+
+            <!-- 講師プロフィール -->
+            <div class="md:w-1/2 p-8 flex flex-col justify-center bg-white">
+                <h2 class="text-sm text-slate-500 font-bold mb-2 tracking-wide">国際勝共連合 会長</h2>
+                <div class="text-3xl font-serif font-bold text-slate-900 mb-5 border-b-4 border-red-600 inline-block pb-1 w-fit">
+                    <!-- 修正点：渡辺 → 渡邊 -->
+                    渡邊 芳雄 <span class="text-base font-normal ml-1">氏</span>
+                </div>
+                <p class="text-slate-700 text-sm leading-loose font-medium">
+                    国際情勢と安全保障のスペシャリストが、<br>
+                    メディアでは報道されない水面下の攻防と、<br>
+                    日本が直面する危機について鋭く切り込みます。
+                </p>
+            </div>
+        </div>
+
+        <!-- 3. 開催概要エリア -->
+        <div class="p-8 bg-white shrink-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- 日時・会場詳細 -->
+                <div>
+                    <div class="flex items-baseline gap-2 mb-4">
+                        <div class="bg-slate-800 text-white px-3 py-1 font-bold text-xs rounded">日時</div>
+                        <div class="text-2xl font-bold text-slate-900">
+                            令和7年 11月30日(日)
+                        </div>
+                    </div>
+                    <div class="flex gap-8 text-slate-700 font-medium mb-6 ml-1 border-l-2 border-slate-200 pl-4">
+                        <div>
+                            <span class="text-slate-400 text-[10px] block uppercase tracking-wider">Open</span>
+                            <span class="text-xl font-bold">9:30</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 text-[10px] block uppercase tracking-wider">Start</span>
+                            <span class="text-xl font-bold">10:00</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-start gap-2">
+                            <div class="bg-slate-800 text-white px-3 py-1 font-bold text-xs rounded mt-1">場所</div>
+                            <div>
+                                <p class="font-bold text-lg text-slate-900 leading-tight">浦添市社会福祉センター</p>
+                                <p class="text-slate-600 font-bold">3F 大研修室</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 text-xs pl-[3.2rem]">〒901-2103 浦添市仲間1丁目10番7号</p>
+                    </div>
+                </div>
+
+                <!-- 地図エリア：Googleマップに変更 -->
+                <div class="bg-slate-50 border border-slate-200 p-2 rounded-lg relative h-full min-h-[140px] overflow-hidden">
+                    <!-- Google Map Embed -->
+                    <iframe 
+                        src="https://maps.google.com/maps?q=浦添市社会福祉センター&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="rounded">
+                    </iframe>
+                    <!-- オーバーレイ（地図の場所名） -->
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-2 py-1 text-[10px] text-slate-600 m-1 rounded border border-slate-200 shadow-sm pointer-events-none">
+                        Google Mapデータ
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. フッター・主催者情報 -->
+        <div class="bg-slate-100 p-4 text-center border-t border-slate-200 shrink-0">
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-[10px] md:text-xs text-slate-600">
+                <div class="text-left">
+                    <span class="font-bold text-slate-800 mr-1">■ 主催</span> 沖縄県平和大使協議会
+                </div>
+                <div class="text-left">
+                    <span class="font-bold text-slate-800 mr-1">■ 共催</span> 国際勝共連合沖縄県本部 / 世界平和連合沖縄県連合会
+                </div>
+                <div class="text-left">
+                    <span class="font-bold text-slate-800 mr-1">■ 後援</span> APTF沖縄
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-slate-200/50 inline-block px-8">
+                <span class="font-bold text-slate-800 mr-2">お問い合わせ</span>
+                <span class="text-lg font-bold text-slate-900 tracking-wider">090-3014-0183</span> (小湊)
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
